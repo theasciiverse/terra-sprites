@@ -1,6 +1,11 @@
 # Terra Sprites
 
-A terminal terrarium of little creatures that live, learn and breed on their own. Inspired by *Creatures*.
+> This is the [Asciiverse](https://asciiverse.sh) edition, installed with
+> `av install terra-sprites` on Linux, macOS and Windows. What differs from
+> Fauxpaw's original is in [PATCHES.md](PATCHES.md): a few plainer words and
+> where the files are. A seed gives the same world in both.
+
+A terminal terrarium of little creatures that live, learn and raise families on their own.
 
 ![The title screen's opening scene: a light finds a sprite in the dark, and a terrarium wakes around it](docs/clips/title.gif)
 
@@ -21,18 +26,19 @@ That's sprite #544 in seed 7, with its Brain tab open on the right. Once it lear
 
 A sprite's life has plenty of luck in it, but all of that luck comes from the seed. Start seed 7, keep your hands off, and you'll see the exact same story every time, on Windows, Mac or Linux. Do one thing differently and the story branches. Your last session is always saved as a replay, so you can watch it again, or jump in partway and take it somewhere new.
 
-CI holds the game to that: on every change, four kinds of computer run the same world, and they have to end up in exactly the same state.
+Every release is held to that: six kinds of computer run seed 7 for two hours of its time, and they have to end up in exactly the same state.
 
 ## Try it
 
-It's best in a terminal of 100×30 or more (on Windows, Windows Terminal), and plays on a smaller one too. Download the game for Windows, Mac (Apple silicon) or Linux from the [v0.2.1 release](https://github.com/Keazra/terra-sprites/releases/tag/v0.2.1), with no Rust needed: the zip's `README.txt` says how to run it. Or, with [Rust](https://rustup.rs) 1.97.1 or newer:
+It's best in a terminal of 100×30 or more, and plays on a smaller one too, down to 60×20:
 
 ```bash
-cargo install --git https://github.com/Keazra/terra-sprites --tag v0.2.1 --locked terra-tui
-terra-sprites
+av play terra-sprites
 ```
 
-Leave out `--tag v0.2.1` to install the newest work in progress instead. To update, run it again with a newer release's tag, or `cargo uninstall terra-tui` to remove it (your saves stay until you delete them; the manual's [Uninstalling](docs/manual.md#uninstalling) says where). On the title screen, pick **New world**, and then:
+From a copy of this repository, with [Rust](https://rustup.rs) 1.97.1 or newer, it's `cargo run --release --locked`. The original game's own downloads are at [Keazra/terra-sprites](https://github.com/Keazra/terra-sprites/releases).
+
+On the title screen, pick **New world**, and then:
 
 - Click a sprite (`☺`) to select it, and press `]` for its Brain tab: what it's paying attention to, and why.
 - `space` pauses and `+` speeds up. Lives are long at 1×, so try 4×.
@@ -45,6 +51,10 @@ Leave out `--tag v0.2.1` to install the newest work in progress instead. To upda
 ## Make it your own
 
 The ground, the plants and toys, a sprite's body and instincts, and how the map is drawn are all plain data files you can edit. The [data-format reference](docs/reference/README.md) explains each one, with a working example.
+
+## Your worlds
+
+Saves, settings and replays are in `$XDG_STATE_HOME/terra-sprites` (`~/.local/state/terra-sprites`; on Windows `%LOCALAPPDATA%\terra-sprites`). `LOG_LEVEL=info terra-sprites 2>terra-sprites.log` keeps a log of the session, and `debug` adds keys and a line a second.
 
 ## Where it's going
 

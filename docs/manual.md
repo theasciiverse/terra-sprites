@@ -33,14 +33,13 @@ You can select a sprite and look inside it: its Brain tab shows what it's paying
 
 ## Getting started
 
-The game is best in a terminal of 100×30 characters or more, where everything fits beside the map; 140×40 is better. A smaller one still plays: under 100 columns the inspector hides until `i` opens it over the map, under 30 rows the event log goes, and on the smallest the map is drawn alone, down to 20×5. The title screen needs 60×20. On Windows, use Windows Terminal. The easiest way in is the ready-made game for Windows, Mac (Apple silicon) or Linux on the [v0.2.1 release's page](https://github.com/Keazra/terra-sprites/releases/tag/v0.2.1), with no Rust needed: the zip's `README.txt` says how to run it. Or, with [Rust](https://rustup.rs) 1.97.1 or newer (`rustup update stable`), install the game as a command, without downloading the code yourself:
+The game is best in a terminal of 100×30 characters or more, where everything fits beside the map; 140×40 is better. A smaller one still plays: under 100 columns the inspector hides until `i` opens it over the map, under 30 rows the event log goes, and on the smallest the map is drawn alone, down to 20×5. The title screen needs 60×20. On Windows, use Windows Terminal. On Asciiverse, this installs and starts it:
 
 ```bash
-cargo install --git https://github.com/Keazra/terra-sprites --tag v0.2.1 --locked terra-tui
-terra-sprites
+av play terra-sprites
 ```
 
-`--locked` builds it with the release's own library versions. Leave out `--tag v0.2.1` to install the newest work in progress instead, and run the line again, with a newer release's tag, to update. Or, from a copy of the repository:
+Or, from a copy of the repository:
 
 ```bash
 cargo run --release
@@ -58,25 +57,17 @@ The status line at the bottom always says what's under the Cursor, and the event
 
 ### Uninstalling
 
-If you installed it with `cargo install`, this removes the `terra-sprites` command (`terra-tui` is the name of the code it's built from):
-
-```bash
-cargo uninstall terra-tui
-```
-
-If you ran it from a downloaded zip or a copy of the repository instead, delete that folder, and the program from the folder on your PATH if you moved it there.
+`av uninstall terra-sprites` removes the game. If you ran it from a copy of the repository instead, delete that folder.
 
 Either way, your worlds stay. Everything the game writes goes in one folder, the game's folder: saves and autosaves, the last session's replay, genomes you saved, fast-forward tables and your settings, along with any themes or presets you put there yourself. The help screen (`?`) shows where it is on the last line of its World page, `FILES`. Delete it to remove them too, or keep it, and the game finds them again if you reinstall:
 
 | System | Delete the game's folder |
 |---|---|
-| Windows (PowerShell) | `Remove-Item -Recurse "$env:APPDATA\terra-sprites"` |
-| macOS | `rm -rf ~/Library/Application\ Support/terra-sprites` |
-| Linux and others | `rm -rf ~/.local/share/terra-sprites`, or `$XDG_DATA_HOME/terra-sprites` if you've set that |
+| Windows (PowerShell) | `Remove-Item -Recurse "$env:LOCALAPPDATA\terra-sprites"` |
+| macOS | `rm -rf ~/.local/state/terra-sprites` |
+| Linux and others | `rm -rf ~/.local/state/terra-sprites`, or `$XDG_STATE_HOME/terra-sprites` if you've set that |
 
-The game itself writes nothing outside that folder, so with it and the program gone, all that can be left is what Cargo keeps, below.
-
-`cargo install` also leaves what it downloaded in Cargo's folder (`~/.cargo`, or `$env:USERPROFILE\.cargo` on Windows), so the next build needn't download it again: the game's code, in the folders whose names start with `terra-sprites-` in `git/checkouts` and `git/db` (about 15 MB), and the libraries it's built from, in `registry` (about 130 MB), which any other Rust program you build shares. Both are safe to delete, since Cargo downloads what it needs again. If you installed Rust only for this game, `rustup self uninstall` removes Rust and everything in Cargo's folder, the game's command included; the game's folder stays until you delete it.
+The game itself writes nothing outside that folder.
 
 ## Controls
 
