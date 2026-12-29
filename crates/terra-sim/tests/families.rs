@@ -395,11 +395,11 @@ fn the_breeding_drive_draws_no_eye_to_a_young_one_even_as_its_parent() {
     // M2 design §5, §15.6: an attention instinct about its young that reads
     // the breeding drive pulls nothing towards a young sprite.
     let genes = r#"
-        Emitter(locus: Locus("always"), mode: Level, gain: 1.0, chem: "arousal"),
-        AttentionInstinct(input: "arousal", category: "sprite", whom: Young, weight: 1.0),
+        Emitter(locus: Locus("always"), mode: Level, gain: 1.0, chem: "nesting"),
+        AttentionInstinct(input: "nesting", category: "sprite", whom: Young, weight: 1.0),
     "#;
     let (world, mother, young, stranger) = mother_young_and_stranger(genes);
-    assert_eq!(world.sprite(mother).unwrap().chemical("arousal"), Some(1.0));
+    assert_eq!(world.sprite(mother).unwrap().chemical("nesting"), Some(1.0));
     assert_ne!(attends(&world, mother), Some(pos(&world, young)));
     assert_eq!(attends(&world, mother), Some(pos(&world, stranger)));
 }

@@ -292,11 +292,11 @@ impl<'a> WorldBuilder<'a> {
 pub const KEEN: &str = r#"
     AttentionInstinct(input: "always", category: "sprite", weight: 1.0),
     Instinct(inputs: [("always", false), ("attended_sprite", false)], verb: Mate, weight: 1.0),
-    InitialConcentration(chem: "receptivity", value: 1.0),
+    InitialConcentration(chem: "fondness", value: 1.0),
 "#;
 
 /// A body receptive from the start, as if courted (M2 design §15.3).
-pub const RECEPTIVE: &str = r#"InitialConcentration(chem: "receptivity", value: 1.0),"#;
+pub const RECEPTIVE: &str = r#"InitialConcentration(chem: "fondness", value: 1.0),"#;
 
 /// Genes that copy the pulse `pulse` into `h1`, so a test can read it: 1 on
 /// the tick it goes live.

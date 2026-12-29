@@ -1849,7 +1849,7 @@ mod tests {
         // the sprite is fertile.
         let (mut grieving, mut free) = (starter(), starter());
         for sprite in [&mut grieving, &mut free] {
-            sprite.set("arousal", 0.5);
+            sprite.set("nesting", 0.5);
         }
         grieving.pulse("lost_partner");
         for _ in 0..100 {
@@ -1861,8 +1861,8 @@ mod tests {
             }
         }
         assert!(grieving.level("grief") > 0.3, "it grieves");
-        assert_eq!(grieving.level("arousal"), 0.0);
-        assert!(free.level("arousal") > 0.5, "fertile, it's aroused");
+        assert_eq!(grieving.level("nesting"), 0.0);
+        assert!(free.level("nesting") > 0.5, "fertile, it's aroused");
     }
 
     #[test]

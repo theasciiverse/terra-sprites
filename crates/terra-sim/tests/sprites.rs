@@ -348,7 +348,7 @@ fn a_sprite_lists_its_chemicals_in_pack_order_with_their_kinds() {
         ("crowdedness", Drive),
         ("reward", LearningSignal),
         ("punishment", LearningSignal),
-        ("arousal", Drive),
+        ("nesting", Drive),
         ("anxiety", Drive),
     ]
     .into_iter()
@@ -357,7 +357,7 @@ fn a_sprite_lists_its_chemicals_in_pack_order_with_their_kinds() {
     expected.extend((0..16).map(|n| (format!("h{n}"), Hormone)));
     expected.push(("feminiser".to_string(), Hormone));
     expected.push(("longing".to_string(), Hormone));
-    expected.push(("receptivity".to_string(), Hormone));
+    expected.push(("fondness".to_string(), Hormone));
     expected.push(("grief".to_string(), Hormone));
     expected.push(("fullness".to_string(), Hormone));
     assert_eq!(listed, expected);

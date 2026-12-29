@@ -3603,8 +3603,8 @@ mod tests {
         // never for a young one or an egg.
         let data = builtin();
         let brain =
-            brain(&[r#"AttentionInstinct(input: "arousal", category: "sprite", weight: 1.0)"#]);
-        let aroused = inputs(&[("arousal", 1.0)]);
+            brain(&[r#"AttentionInstinct(input: "nesting", category: "sprite", weight: 1.0)"#]);
+        let aroused = inputs(&[("nesting", 1.0)]);
         let score = |not_grown: bool| {
             let seen = Seen {
                 not_grown,
@@ -3631,7 +3631,7 @@ mod tests {
         let mut brain = brain(&[r#"BrainParam(param: "generalise", value: 2.0)"#]);
         let needs: Vec<&str> = data.needs().collect();
         let need = |name: &str| needs.iter().position(|&n| n == name).expect("a need");
-        let (arousal, loneliness) = (need("arousal"), need("loneliness"));
+        let (arousal, loneliness) = (need("nesting"), need("loneliness"));
         for partner in [EntityId(7), EntityId(8)] {
             let mut known = SpriteMemory::new(needs.len());
             known.worth[arousal] = 0.8;
@@ -3643,7 +3643,7 @@ mod tests {
         assert_eq!(general.worth[arousal], 0.0);
         // To an aroused sprite, one it doesn't know is worth nothing, and a
         // partner what it learned.
-        let aroused = inputs(&[("arousal", 1.0)]);
+        let aroused = inputs(&[("nesting", 1.0)]);
         let sprite = types::SPRITE;
         assert_eq!(brain.worth_of(sprite, None, &aroused, &general, &data), 0.0);
         let partner = brain.worth_of(sprite, Some(EntityId(7)), &aroused, &general, &data);

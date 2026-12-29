@@ -4,9 +4,9 @@ A **theme** says how the map is drawn: the character and colour of each kind of 
 
 | System | The themes folder |
 |---|---|
-| Windows | `%APPDATA%\terra-sprites\themes` |
-| macOS | `~/Library/Application Support/terra-sprites/themes` |
-| Linux and others | `$XDG_DATA_HOME/terra-sprites/themes`, or `~/.local/share/terra-sprites/themes` |
+| Windows | `%LOCALAPPDATA%\terra-sprites\themes` |
+| macOS | `~/.local/state/terra-sprites/themes` |
+| Linux and others | `$XDG_STATE_HOME/terra-sprites/themes`, or `~/.local/state/terra-sprites/themes` |
 
 Then press `Ctrl+T` in the game. The [settings screen](settings.md) offers each `.ron` file in the folder by name, after the built-in ones, on two of its rows: **Glyphs**, the glyph set, and **Colours**, the palette (below). Choose a row with `↑` and `↓`, change it with `←` and `→`, `Enter` or a click, and the map is drawn in it at once. The status line says what changed, such as "Colours: my-theme". To draw your theme whole, pick it on both rows. No rebuilding is needed, and you can edit the file and pick it again to see the change.
 
@@ -280,4 +280,4 @@ A bright theme, for a terminal whose dark colours are hard to see: light colours
 )
 ```
 
-Save it as `bright.ron` in the themes folder and pick it as the Glyphs and the Colours on the settings screen (`Ctrl+T`). Boredom, crowdedness, arousal and anxiety are left out of `drives`, so a sprite bored, crowded, aroused or anxious above all else draws in white. `space` gives only the far stars, in gray rather than dark gray, so the glass and the nearer stars are drawn as the default theme draws them. `population` draws old sprites in white and the line of the world's limit in gray; the rest of the graph is drawn as in the default theme. `lineage` draws the sprites outside the lineage in gray, a little brighter than the default's dark gray. `text` makes headings light yellow and minor text gray, so they stand out more; gains, losses, keys and the open tab are styled as in the default theme. `panels` sets the shades in neutral greys. `motion` makes a death's flash white and shows a drive's pace on its bar in a running ripple; its other colours are the default theme's.
+Save it as `bright.ron` in the themes folder and pick it as the Glyphs and the Colours on the settings screen (`Ctrl+T`). Boredom, crowdedness, nesting and anxiety are left out of `drives`, so a sprite bored, crowded, keen to nest or anxious above all else draws in white. `space` gives only the far stars, in gray rather than dark gray, so the glass and the nearer stars are drawn as the default theme draws them. `population` draws old sprites in white and the line of the world's limit in gray; the rest of the graph is drawn as in the default theme. `lineage` draws the sprites outside the lineage in gray, a little brighter than the default's dark gray. `text` makes headings light yellow and minor text gray, so they stand out more; gains, losses, keys and the open tab are styled as in the default theme. `panels` sets the shades in neutral greys. `motion` makes a death's flash white and shows a drive's pace on its bar in a running ripple; its other colours are the default theme's.

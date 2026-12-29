@@ -596,7 +596,7 @@ fn only_real_object_types_can_be_spawned_spread_replaced_or_counted() {
 
 #[test]
 fn only_eat_drink_hit_and_play_have_verb_tables() {
-    for verb in ["Approach", "Retreat", "Rest", "Wander", "Mate", "Speak"] {
+    for verb in ["Approach", "Retreat", "Rest", "Wander", "Pair", "Speak"] {
         let fields = format!(r#"verbs: {{{verb}: [AddCounter("fruit", 1)]}}"#);
         assert_invalid_objects(&[&bush(1, "bush", &fields)], &["bush", verb]);
     }
@@ -826,9 +826,9 @@ fn physiology_rates_are_not_negative() {
 fn breeding_s_drive_must_be_a_need() {
     // M2 design §5: the engine keeps the drive between adults, so it must
     // know which need it is.
-    assert_invalid_physiology(r#"drive: "arousal""#, r#"drive: "glee""#, "breeding.drive");
+    assert_invalid_physiology(r#"drive: "nesting""#, r#"drive: "glee""#, "breeding.drive");
     assert_invalid_physiology(
-        r#"drive: "arousal""#,
+        r#"drive: "nesting""#,
         r#"drive: "feminiser""#,
         "breeding.drive",
     );
@@ -885,7 +885,11 @@ fn breeding_s_hormone_levels_are_fractions() {
         "breeding.breeds_alone",
     );
     // M2 design §15.3.
-    assert_invalid_physiology("receptive: 0.5", "receptive: 1.5", "breeding.receptive");
+    assert_invalid_physiology(
+        "fond_enough: 0.5",
+        "fond_enough: 1.5",
+        "breeding.fond_enough",
+    );
 }
 
 #[test]
@@ -1218,12 +1222,12 @@ fn the_brain_feels_the_drives_hormones_body_sensors_and_pulses_brain_io_lists() 
     expected.extend([
         (64, "cornered"),
         (65, "fruitless"),
-        (66, "arousal"),
+        (66, "nesting"),
         (67, "fertile"),
         (68, "female"),
         (69, "female_near"),
-        (70, "bred"),
-        (71, "target_arousal"),
+        (70, "nested"),
+        (71, "target_nesting"),
         (72, "target_other_sex"),
         (73, "longing"),
         (74, "heard"),
@@ -1233,10 +1237,10 @@ fn the_brain_feels_the_drives_hormones_body_sensors_and_pulses_brain_io_lists() 
         (78, "partner_near"),
         (79, "paired"),
         (80, "male_near"),
-        (81, "receptivity"),
+        (81, "fondness"),
         (82, "grief"),
         (83, "target_condition"),
-        (84, "target_receptivity"),
+        (84, "target_fondness"),
         (85, "target_familiar"),
         (86, "target_partner"),
         (87, "target_kin"),
@@ -1361,7 +1365,7 @@ fn the_needs_are_the_drives_whose_relief_teaches() {
             "boredom",
             "loneliness",
             "crowdedness",
-            "arousal",
+            "nesting",
             "anxiety"
         ],
         "pain is a drive but not a need"
@@ -1383,7 +1387,7 @@ fn the_drives_are_the_signal_chemicals_but_reward_and_punishment() {
             "boredom",
             "loneliness",
             "crowdedness",
-            "arousal",
+            "nesting",
             "anxiety"
         ]
     );

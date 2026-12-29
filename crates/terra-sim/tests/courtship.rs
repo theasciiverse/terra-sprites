@@ -494,7 +494,7 @@ fn a_sprite_known_only_by_sight_is_forgotten_once_out_of_sight_it_fades() {
 const DANCER: &str = r#"
     AttentionInstinct(input: "always", category: "sprite", weight: 1.0),
     Instinct(inputs: [("attended_sprite", false)], verb: Court, weight: 1.0),
-    Emitter(locus: Locus("courted"), mode: Level, gain: 0.2, chem: "receptivity"),
+    Emitter(locus: Locus("courted"), mode: Level, gain: 0.2, chem: "fondness"),
     Emitter(locus: Locus("danced"), mode: Level, gain: 0.2, chem: "h1"),
     BrainParam(param: "tau_base", value: 0.02),
 "#;
@@ -502,7 +502,7 @@ const DANCER: &str = r#"
 /// Rests, and being danced for raises its receptivity.
 const DANCED_FOR: &str = r#"
     Instinct(inputs: [("always", false)], verb: Rest, weight: 1.0),
-    Emitter(locus: Locus("courted"), mode: Level, gain: 0.2, chem: "receptivity"),
+    Emitter(locus: Locus("courted"), mode: Level, gain: 0.2, chem: "fondness"),
     BrainParam(param: "tau_base", value: 0.02),
 "#;
 
@@ -526,7 +526,7 @@ fn a_dance_is_felt_by_the_one_danced_for_and_the_dancer() {
     // The pulses go live at the next step 3.
     world.step();
     let level = |id, chem| world.sprite(id).unwrap().chemical(chem).unwrap();
-    assert!(level(danced_for, "receptivity") > 0.0, "courted");
+    assert!(level(danced_for, "fondness") > 0.0, "courted");
     assert!(level(dancer, "h1") > 0.0, "danced");
 }
 
@@ -711,7 +711,7 @@ fn before_courtship() -> DataPack {
             [
                 "courted",
                 "danced",
-                "receptivity",
+                "fondness",
                 "grief",
                 "lost_partner",
                 "target_familiar",
@@ -752,7 +752,7 @@ fn before_courtship() -> DataPack {
             "physiology.ron",
             &[
                 ("alone_after: 4500,", "breeds_alone: 0.5,"),
-                ("receptive: 0.5,", ""),
+                ("fond_enough: 0.5,", ""),
                 ("apart: 4500,", ""),
                 (
                     "calls: (cost: 0.002, reach: 300, heard_for: 150, listen: 10),",

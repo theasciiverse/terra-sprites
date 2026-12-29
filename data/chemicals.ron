@@ -25,8 +25,8 @@
     (id: 22, name: "crowdedness", class: Signal, about: "rises in a crowd, and falls soon after it leaves"),
     (id: 23, name: "reward",      class: Signal, about: "a good feeling learning feeds on: it teaches that what it just did was good"),
     (id: 24, name: "punishment",  class: Signal, about: "a bad feeling learning feeds on, from pain rising: it teaches it to shun what it did"),
-    // The drive to breed (M2 design §10).
-    (id: 25, name: "arousal",     class: Signal, about: "the drive to breed: rises while it's fertile, and laying or fathering an egg ends it"),
+    // The drive to nest (M2 design §10).
+    (id: 25, name: "nesting",     class: Signal, about: "the urge to nest: rises while it's fertile, and having an egg ends it"),
     // The drive to keep near family: an egg, the young, a parent or a
     // partner (M2 design §15.6).
     (id: 26, name: "anxiety",     class: Signal, about: "rises while its egg, young, partner or parents are out of sight; finding them ends it"),
@@ -52,15 +52,15 @@
     // physiology's `breeding` (M2 design §10).
     (id: 48, name: "feminiser",  class: Hormone, about: "builds in a grown male that sees no female, and past a level turns him female"),
     // Longing builds while a sprite sees no male adult; in the starter
-    // genome it's what leads a female to breed alone (M2 design §10).
-    (id: 49, name: "longing",    class: Hormone, about: "builds in a female that sees and hears no male, and leads her to breed alone"),
-    // Receptivity: a pair can mate only once the female's is at least
-    // physiology's `breeding.receptive`; in the starter genome dances raise
+    // genome it's what leads a female to nest alone (M2 design §10).
+    (id: 49, name: "longing",    class: Hormone, about: "builds in a female that sees and hears no male, and leads her to nest alone"),
+    // Fondness: a pair can have an egg only once the female's is at least
+    // physiology's `breeding.fond_enough`; in the starter genome dances raise
     // it (M2 design §15.3).
-    (id: 50, name: "receptivity", class: Hormone, about: "rises when she's danced for and dances back, and she mates once it's high enough"),
+    (id: 50, name: "fondness", class: Hormone, about: "rises when she's danced for and dances back, and once it's high enough the pair can have an egg"),
     // Grief: in the starter genome losing a partner raises it, and it holds
-    // arousal down (M2 design §15.4).
-    (id: 51, name: "grief",      class: Hormone, about: "comes when its partner dies, and holds arousal down for a while"),
+    // nesting down (M2 design §15.4).
+    (id: 51, name: "grief",      class: Hormone, about: "comes when its partner dies, and holds nesting down for a while"),
     // Fullness: in the starter genome everything in the gut raises it, and
     // it leans a sprite away from eating and drinking (M2 design §19.4). A
     // feeling but not a drive, so a fed sprite isn't coloured by it.

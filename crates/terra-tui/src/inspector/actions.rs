@@ -297,9 +297,9 @@ fn wander_line(progress: Progress) -> Option<String> {
 fn breed_alone_line(progress: Progress) -> Option<String> {
     Some(match progress {
         Progress::Ended(Outcome::Applied) => "Laid an egg alone".into(),
-        Progress::Ended(Outcome::Failed) => "Couldn't breed alone".into(),
+        Progress::Ended(Outcome::Failed) => "Couldn't nest alone".into(),
         Progress::Ended(outcome) => return ended_line(outcome),
-        _ => "Breeding alone".into(),
+        _ => "Nesting alone".into(),
     })
 }
 
@@ -371,8 +371,8 @@ pub(super) fn verb_name(verb: Verb) -> &'static str {
         Verb::Retreat => "RETREAT",
         Verb::Rest => "REST",
         Verb::Wander => "WANDER",
-        Verb::Mate => "MATE",
-        Verb::BreedAlone => "BREED_ALONE",
+        Verb::Mate => "PAIR",
+        Verb::BreedAlone => "NEST_ALONE",
         Verb::Speak => "SPEAK",
         Verb::Court => "COURT",
         Verb::Call => "CALL",

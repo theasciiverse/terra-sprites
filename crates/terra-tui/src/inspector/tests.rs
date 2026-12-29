@@ -607,17 +607,17 @@ fn the_action_line_says_a_sprite_calls_courts_goes_to_a_call_and_pairs() {
         (
             aimed(Verb::Mate, bo, 101, Walking { steps_left: 1 }),
             "Going to pair with Sprite #7 · 1 tile to go",
-            "MATE → sprite #7 · walking (1 tile)",
+            "PAIR → sprite #7 · walking (1 tile)",
         ),
         (
             aimed(Verb::Mate, bo, 101, Ended(Applied)),
             "Paired with Sprite #7",
-            "MATE → sprite #7 · applied",
+            "PAIR → sprite #7 · applied",
         ),
         (
             tried(aimed(Verb::Mate, bo, 101, Ended(Failed))),
             "Couldn't pair with Sprite #7",
-            "MATE → sprite #7 · failed",
+            "PAIR → sprite #7 · failed",
         ),
     ];
     for (view, plain, exact) in cases {
@@ -936,13 +936,13 @@ fn genes_of_every_kind() -> Vec<(terra_sim::GeneView<'static>, &'static str, &'s
         ),
         (
             GeneView::AttentionInstinct {
-                input: "arousal",
+                input: "nesting",
                 category: "sprite",
                 whom: Whom::Kin,
                 weight: -1.0,
             },
-            "arousal → attends to its kin (sprite)",
-            "An attention instinct: arousal draws its eye away from its kin (sprite)",
+            "nesting → attends to its kin (sprite)",
+            "An attention instinct: nesting draws its eye away from its kin (sprite)",
         ),
         (
             GeneView::Trait {

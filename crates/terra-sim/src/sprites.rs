@@ -811,9 +811,7 @@ impl Sprites {
                 .is_some_and(|a| a.verb == Verb::BreedAlone)
                 && !sprite.stage().is_grown()
             {
-                return Err(format!(
-                    "{id:?} has a BreedAlone action, but isn't grown up"
-                ));
+                return Err(format!("{id:?} has a NestAlone action, but isn't grown up"));
             }
             // Mating and courting only ever between adults, whatever its
             // genes or the data pack say (M2 design §5, §15.3), on a trip to

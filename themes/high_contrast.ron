@@ -35,7 +35,7 @@
         "boredom":     "#b2b2b2",
         "loneliness":  "#d787ff",
         "crowdedness": "#ffaf87",
-        "arousal":     "#ff87ff",
+        "nesting":     "#ff87ff",
         "anxiety":     "#87ff87",
     },
     objects: {

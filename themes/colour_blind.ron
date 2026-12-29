@@ -40,7 +40,7 @@
         "boredom":     "#767676",
         "loneliness":  "#cc79a7", // reddish purple
         "crowdedness": "#e69f00", // orange
-        "arousal":     "#e0afca", // reddish purple, lightened
+        "nesting":     "#e0afca", // reddish purple, lightened
         "anxiety":     "#bbe1f6", // sky blue, lightened
     },
     objects: {

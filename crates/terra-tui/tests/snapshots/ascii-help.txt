@@ -19,7 +19,7 @@
 │                                 Ctrl+R     take over a replay                                    │
 │                                                                                                  │
 │ COLOURS: a sprite's strongest drive, once it's above half                                        │
-│ @ hunger  @ thirst  @ pain  @ tiredness  @ boredom  @ loneliness  @ crowdedness  @ arousal       │
+│ @ hunger  @ thirst  @ pain  @ tiredness  @ boredom  @ loneliness  @ crowdedness  @ nesting       │
 │ @ anxiety  @ none                                                                                │
 │ EMOTES   ! hurt  / zapped  ? gave up  z resting  + pleased  ^ danced  " called                   │
 │ LINEAGE  @ parents, grandparents  @ brothers, sisters  @ young, theirs  @ the rest               │

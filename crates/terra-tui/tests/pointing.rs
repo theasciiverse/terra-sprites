@@ -187,7 +187,7 @@ fn a_chemical_says_what_it_is_on_its_line_and_in_the_hormones_grid() {
     assert!(pointing_at(&mut app, &world, SCREEN, level).is_none());
     // The named hormones are lower down.
     let (world, mut app, _) = selected(TALL, Tab::Chem);
-    let said = pointing_at_text(&mut app, &world, TALL, "receptivity");
+    let said = pointing_at_text(&mut app, &world, TALL, "fondness");
     assert!(
         said.words.starts_with("Rises when she's danced for"),
         "{said:?}"

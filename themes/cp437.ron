@@ -34,7 +34,7 @@
         // no theme draws.
         emote(failed):          (glyph: '?', fg: light_yellow),
         emote(resting):         (glyph: 'z', fg: light_blue),
-        // A dance and a call (M2 design §15.8), in arousal's colour.
+        // A dance and a call (M2 design §15.8), in nesting's colour.
         emote(dancing):         (glyph: '♫', fg: light_magenta),
         emote(calling):         (glyph: '♪', fg: light_magenta),
     },
@@ -49,7 +49,7 @@
         "boredom":     dark_gray,
         "loneliness":  magenta,
         "crowdedness": light_red,
-        "arousal":     light_magenta,
+        "nesting":     light_magenta,
         "anxiety":     light_green,
     },
     // Objects, by type name from the data pack's `objects.ron`, then visual

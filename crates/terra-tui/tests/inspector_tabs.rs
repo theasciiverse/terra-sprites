@@ -269,7 +269,7 @@ fn the_body_tab_shows_age_life_stage_traits_drives_physical_levels_and_wear() {
             "boredom     ███░░░░░░░ .30 ▲",
             "loneliness  ░░░░░░░░░░ .00",
             "crowdedness ░░░░░░░░░░ .00",
-            "arousal     ░░░░░░░░░░ .00",
+            "nesting     ░░░░░░░░░░ .00",
             "anxiety     ░░░░░░░░░░ .00",
             "",
             // A newborn's are full, and one tick at rest takes them only to .9998 or so.
@@ -1036,7 +1036,7 @@ fn the_chem_tab_lists_every_chemical_with_its_level_and_change_per_tick() {
             "boredom       .30  +.1000",
             "loneliness    .00",
             "crowdedness   .00",
-            "arousal       .00",
+            "nesting       .00",
             "anxiety       .00",
             // Nothing felt: learning used up no reward or punishment.
             "reward        .00  felt +.00",
@@ -1160,8 +1160,8 @@ fn the_genome_tab_shows_whom_an_attention_instinct_is_about() {
     // and one about whom it is, only to them. Grown-ups aren't its own
     // (§18.4); a parent showing it something is, and wraps.
     let genome = r#"(format: 2, genes: [
-        AttentionInstinct(input: "arousal", category: "sprite", weight: 1.0),
-        AttentionInstinct(input: "arousal", category: "sprite", whom: Kin, weight: -1.0),
+        AttentionInstinct(input: "nesting", category: "sprite", weight: 1.0),
+        AttentionInstinct(input: "nesting", category: "sprite", whom: Kin, weight: -1.0),
         AttentionInstinct(input: "anxiety", category: "egg", whom: Family, weight: 1.0),
         AttentionInstinct(input: "anxiety", category: "sprite", whom: Young, weight: 1.0),
         AttentionInstinct(input: "always", category: "sprite", whom: Grown, weight: 0.3),
@@ -1175,8 +1175,8 @@ fn the_genome_tab_shows_whom_an_attention_instinct_is_about() {
         text,
         [
             "ATTENTION INSTINCTS",
-            "arousal → attends to sprite +1",
-            "arousal → attends to its kin (sprite) -1",
+            "nesting → attends to sprite +1",
+            "nesting → attends to its kin (sprite) -1",
             "anxiety → attends to its family (egg) +1",
             "anxiety → attends to its young (sprite) +1",
             "always → attends to grown-ups (sprite) +.3",
@@ -1901,7 +1901,7 @@ fn the_body_tab_says_when_room_nearby_or_a_full_world_holds_a_sprite_back() {
     let world = WorldBuilder::grass(10, 5).starters(&crowd).seed(7).build();
     let mut app = app_for(&world, Theme::cp437(), 100, 30);
     app.apply(Action::SelectNext, &world);
-    assert_eq!(sex_line(&app, &world), "male · too crowded to breed");
+    assert_eq!(sex_line(&app, &world), "male · too crowded to nest");
     // With one of them out of reach, it has room nearby.
     let world = WorldBuilder::grass(14, 5)
         .starters(&crowd[..4])
@@ -1938,7 +1938,7 @@ fn a_pair(pack: DataPack, his: &str) -> (World, EntityId, EntityId) {
                 Trait(trait: "sense_radius", value: 10.0),
                 AttentionInstinct(input: "always", category: "sprite", weight: 1.0),
                 Instinct(inputs: [("always", false), ("attended_sprite", false)], verb: Mate, weight: 1.0),
-                InitialConcentration(chem: "receptivity", value: 1.0),
+                InitialConcentration(chem: "fondness", value: 1.0),
                 {extra}
             ])"#
         )
@@ -2046,7 +2046,7 @@ fn the_genome_tab_of_a_sprite_with_parents_says_first_what_s_new_in_it() {
     assert!(broken > 0 && carried > 0, "{flaws:?}");
     assert_eq!(named_after(&listed, "broken: "), broken, "{listed}");
     assert_eq!(named_after(&listed, "carries flaws: "), carried, "{listed}");
-    for name in ["speed", "low energy → hunger", "always → breed_alone"] {
+    for name in ["speed", "low energy → hunger", "always → nest_alone"] {
         assert!(listed.contains(name), "{name:?} in {listed:?}");
     }
     // Each broken gene shows its health where it sits, as one old age

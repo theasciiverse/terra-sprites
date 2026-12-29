@@ -50,7 +50,7 @@
     (id: 40, name: "shocked",           kind: Pulse),
     (id: 41, name: "cornered",          kind: Pulse),  // a retreat found no step away
     (id: 42, name: "fruitless",         kind: Pulse),  // a try that did nothing (design v16 §5.2)
-    (id: 43, name: "bred",              kind: Pulse),  // it laid an egg or fathered one (M2 design §10)
+    (id: 43, name: "nested",              kind: Pulse),  // it had an egg (M2 design §10)
     (id: 44, name: "heard",             kind: Pulse),  // it heard a call; the caller is its source (M2 design §15.1)
     (id: 45, name: "courted",           kind: Pulse),  // another danced for it; the dancer is its source (§15.3)
     (id: 46, name: "danced",            kind: Pulse),  // it danced for another (§15.3)

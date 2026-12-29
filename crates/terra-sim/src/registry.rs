@@ -15,7 +15,7 @@ pub(crate) struct CategoryId(pub(crate) u16);
 listed_enum! {
     /// A kind of action, and a brain output (design §5.2). The discriminants are
     /// the stable verb IDs.
-    #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+    #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
     pub enum Verb {
         Approach = 1,
         Eat = 2,
@@ -26,10 +26,12 @@ listed_enum! {
         Rest = 7,
         Wander = 8,
         /// Having young with another adult (M2 design §5).
+        #[serde(alias = "Pair")]
         Mate = 9,
         /// Reserved for M6 (Words).
         Speak = 10,
         /// Laying an egg alone, as a female can (M2 design §10).
+        #[serde(alias = "NestAlone")]
         BreedAlone = 11,
         /// Dancing for another adult, to court it (M2 design §15.3).
         Court = 12,
@@ -38,6 +40,30 @@ listed_enum! {
     }
 
     pub(crate) const ALL;
+}
+
+/// The verb's name as genomes and the genes table write it, where `Mate` is
+/// `Pair` and `BreedAlone` is `NestAlone` (reworded for Asciiverse,
+/// PATCHES.md). Data may use either name. The world's state keeps upstream's
+/// inside, so a save's state can be compared with theirs.
+impl std::fmt::Debug for Verb {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Verb::Approach => "Approach",
+            Verb::Eat => "Eat",
+            Verb::Drink => "Drink",
+            Verb::Hit => "Hit",
+            Verb::Play => "Play",
+            Verb::Retreat => "Retreat",
+            Verb::Rest => "Rest",
+            Verb::Wander => "Wander",
+            Verb::Mate => "Pair",
+            Verb::Speak => "Speak",
+            Verb::BreedAlone => "NestAlone",
+            Verb::Court => "Court",
+            Verb::Call => "Call",
+        })
+    }
 }
 
 impl Verb {

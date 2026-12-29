@@ -641,7 +641,7 @@ pub fn keen(female: bool) -> String {
     Trait(trait: "sense_radius", value: 9.0),
     Trait(trait: "grows_up", value: 10.0),
     {feminiser}
-    InitialConcentration(chem: "receptivity", value: 1.0),
+    InitialConcentration(chem: "fondness", value: 1.0),
     AttentionInstinct(input: "always", category: "sprite", weight: 1.0),
     Instinct(inputs: [("always", false), ("attended_sprite", false)], verb: Mate, weight: 1.0),
 ])"#
@@ -845,7 +845,7 @@ pub const DRIVE_COLOURS: [(&str, ratatui::style::Color); 9] = {
         ("boredom", Color::DarkGray),
         ("loneliness", Color::Magenta),
         ("crowdedness", Color::LightRed),
-        ("arousal", Color::LightMagenta),
+        ("nesting", Color::LightMagenta),
         ("anxiety", Color::LightGreen),
     ]
 };

@@ -578,7 +578,8 @@ pub(crate) struct Breeding {
     pub(crate) alone_after: Option<u64>,
     /// The level of the hormone `receptivity` a female must have for a pair
     /// to mate (M2 design §15.3). A pack from before courtship has none: 0.
-    #[serde(default)]
+    /// Written `fond_enough` here, and `receptive` in upstream's packs.
+    #[serde(default, rename = "fond_enough", alias = "receptive")]
     pub(crate) receptive: f32,
     /// How many ticks partners go with neither seeing nor hearing the other
     /// before they're freed (M2 design §15.4). A pack from before partners
@@ -631,7 +632,7 @@ impl Default for Breeding {
             alone_after: Some(4_500),
             receptive: 0.5,
             apart: Some(4_500),
-            drive: "arousal".into(),
+            drive: "nesting".into(),
             crossover: 0.1,
         }
     }
@@ -922,7 +923,7 @@ impl PhysiologyEntry {
         if let Some(level) = breeding.breeds_alone {
             fraction("breeding.breeds_alone", level)?;
         }
-        fraction("breeding.receptive", breeding.receptive)?;
+        fraction("breeding.fond_enough", breeding.receptive)?;
         if breeding.apart == Some(0) {
             return Err("`breeding.apart` must be at least 1 tick".into());
         }
@@ -1369,7 +1370,8 @@ impl Indices {
             locus("female", LocusKind::BodySensor),
             locus("female_near", LocusKind::BodySensor),
             locus("male_near", LocusKind::BodySensor),
-            locus("bred", LocusKind::Pulse),
+            // By its name in upstream's packs too, which their saves hold.
+            locus("nested", LocusKind::Pulse).or_else(|| locus("bred", LocusKind::Pulse)),
             chemicals.iter().position(|c| c.name == "feminiser"),
             chemicals.iter().position(|c| c.name == "longing"),
         ) {
@@ -1409,7 +1411,9 @@ impl Indices {
             locus("partner_near", LocusKind::BodySensor),
             locus("paired", LocusKind::BodySensor),
             locus("condition", LocusKind::BodySensor),
-            chemicals.iter().position(|c| c.name == "receptivity"),
+            chemicals
+                .iter()
+                .position(|c| c.name == "fondness" || c.name == "receptivity"),
         ) {
             (
                 Some(_),

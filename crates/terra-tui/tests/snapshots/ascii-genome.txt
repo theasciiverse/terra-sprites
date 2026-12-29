@@ -7,10 +7,10 @@
    +                       .                 +          hunger halves every 1,828 ticks
  *   *                      *       .            +  .   thirst halves every 1,833 ticks
               +------------------------+  .             fullness halves every 20 ticks
-              |..............,,,,::~~==|    +  .        arousal halves every 498 ticks
+              |..............,,,,::~~==|    +  .        nesting halves every 498 ticks
        . +  + |.'..........*.,,,,::~~==|                feminiser halves every 559 ticks
   + *       . |..%.##......X.,,,,::~~==|                longing halves every 3,122 ticks
-         + .  |....##.@............~~==|             +  receptivity halves every 559 ticks
+         + .  |....##.@............~~==|             +  fondness halves every 559 ticks
      *        |.......Sv-..........~~==|                h1 halves every 40 ticks
            +  |....@..>.<........::~~==|                h2 halves every 57 ticks
             . |.......-^S....@...::~~==|.   .      +    grief halves every 850 ticks

@@ -261,7 +261,7 @@ fn an_adult_is_fertile_only_while_its_energy_and_hydration_are_both_above_0_4() 
 fn both_parents_feel_their_egg_and_rest_1500_ticks_before_they_are_fertile_again() {
     // M2 design §10.2: each parent's `bred` pulse, and `rest` ticks since
     // its last egg, laid or fathered.
-    let bred = pulse_in_h1("bred");
+    let bred = pulse_in_h1("nested");
     let female = format!("{KEEN}{FEMALE}{bred}");
     let male = format!("{KEEN}{bred}");
     let mut world = family(&[(at(2, 1), &female), (at(3, 1), &male)], &[], 1);
@@ -703,9 +703,9 @@ fn births_replay_exactly() {
 /// fast with fertility. Otherwise it rests, and it hardly ever tries
 /// anything at random.
 const BODY_LANGUAGE: &str = r#"
-    Emitter(locus: Locus("fertile"), mode: Level, threshold: 0.5, gain: 0.1, chem: "arousal"),
+    Emitter(locus: Locus("fertile"), mode: Level, threshold: 0.5, gain: 0.1, chem: "nesting"),
     AttentionInstinct(input: "always", category: "sprite", weight: 1.0),
-    Instinct(inputs: [("arousal", false), ("target_arousal", false), ("target_other_sex", false)], verb: Mate, weight: 2.0),
+    Instinct(inputs: [("nesting", false), ("target_nesting", false), ("target_other_sex", false)], verb: Mate, weight: 2.0),
     Instinct(inputs: [("always", false)], verb: Rest, weight: 0.5),
     BrainParam(param: "tau_base", value: 0.05),
 "#;
@@ -743,7 +743,7 @@ fn a_male_leaves_a_female_alone_while_she_shows_no_arousal() {
     // Without the emitter her arousal stays at 0, fertile as she is, so
     // the aroused male watching her never tries.
     let calm = BODY_LANGUAGE.replace(
-        r#"Emitter(locus: Locus("fertile"), mode: Level, threshold: 0.5, gain: 0.1, chem: "arousal"),"#,
+        r#"Emitter(locus: Locus("fertile"), mode: Level, threshold: 0.5, gain: 0.1, chem: "nesting"),"#,
         "",
     );
     let female = format!("{calm}{FEMALE}");
@@ -761,9 +761,9 @@ fn a_male_leaves_a_female_alone_while_she_shows_no_arousal() {
 /// from the start. Otherwise it wanders, and it hardly ever tries anything
 /// at random.
 const AROUSED: &str = r#"
-    InitialConcentration(chem: "arousal", value: 1.0),
-    AttentionInstinct(input: "arousal", category: "sprite", weight: 1.0),
-    Instinct(inputs: [("arousal", false)], verb: Approach, weight: 2.0),
+    InitialConcentration(chem: "nesting", value: 1.0),
+    AttentionInstinct(input: "nesting", category: "sprite", weight: 1.0),
+    Instinct(inputs: [("nesting", false)], verb: Approach, weight: 2.0),
     Instinct(inputs: [("always", false)], verb: Wander, weight: 1.0),
     BrainParam(param: "tau_base", value: 0.05),
 "#;
@@ -772,7 +772,7 @@ const AROUSED: &str = r#"
 /// it wanders, and it hardly ever tries anything at random.
 const WATCHING: &str = r#"
     AttentionInstinct(input: "always", category: "sprite", weight: 1.0),
-    Instinct(inputs: [("target_arousal", false)], verb: Approach, weight: 2.0),
+    Instinct(inputs: [("target_nesting", false)], verb: Approach, weight: 2.0),
     Instinct(inputs: [("always", false)], verb: Wander, weight: 1.0),
     BrainParam(param: "tau_base", value: 0.05),
 "#;
@@ -977,14 +977,14 @@ fn a_sprite_too_crowded_to_breed_feels_no_arousal() {
     // it the starter's arousal.
     let arousal = |others: &[Pos]| {
         let feels = format!(
-            r#"{REST}Emitter(locus: Locus("fertile"), mode: Level, threshold: 0.5, gain: 0.1, chem: "arousal"),"#
+            r#"{REST}Emitter(locus: Locus("fertile"), mode: Level, threshold: 0.5, gain: 0.1, chem: "nesting"),"#
         );
         let mut sprites = vec![(at(2, 1), feels.as_str())];
         sprites.extend(resting(others));
         let mut world = WorldBuilder::new(&grass(20, 12)).sprites(&sprites).build();
         run_for(&mut world, 5);
         let sprite = world.sprite_at(at(2, 1)).expect("the sprite");
-        sprite.chemical("arousal").expect("arousal")
+        sprite.chemical("nesting").expect("nesting")
     };
     let roomy = arousal(&THREE_NEAR);
     assert!(roomy > 0.1, "with room nearby: {roomy}");
@@ -1032,7 +1032,7 @@ fn a_sprite_in_a_pack_without_breeding_is_never_fertile() {
 fn a_young_sprite_shows_no_arousal() {
     // M2 design §5, §10: body language reads the drive's level in an
     // adult, and 0 in a young sprite, whatever its genes do with it.
-    let shows = r#"InitialConcentration(chem: "arousal", value: 1.0),"#;
+    let shows = r#"InitialConcentration(chem: "nesting", value: 1.0),"#;
     let (to_adult, _) = goes_after(WATCHING, shows, false);
     assert!(to_adult > 0, "it went after the aroused adult");
     let (to_young, _) = goes_after(WATCHING, shows, true);
@@ -1044,10 +1044,10 @@ fn a_young_sprite_s_arousal_never_shows_on_screen() {
     // M2 design §5: whatever its genes, a sprite not grown up shows no
     // arousal, to the player as to other sprites. The front end reads its
     // chemicals through the view, which reads the drive as 0.
-    let shows = r#"InitialConcentration(chem: "arousal", value: 1.0),"#;
+    let shows = r#"InitialConcentration(chem: "nesting", value: 1.0),"#;
     let world = family(&[(at(1, 1), shows), (at(3, 1), shows)], &[at(3, 1)], 1);
     for sprite in world.sprites() {
-        let listed = sprite.chemicals().find(|c| c.name == "arousal");
+        let listed = sprite.chemicals().find(|c| c.name == "nesting");
         let listed = listed.map(|c| (c.level, c.change));
         let expected = if sprite.life_stage().is_grown() {
             1.0
@@ -1055,7 +1055,7 @@ fn a_young_sprite_s_arousal_never_shows_on_screen() {
             0.0
         };
         assert_eq!(
-            (sprite.chemical("arousal"), listed),
+            (sprite.chemical("nesting"), listed),
             (Some(expected), Some((expected, 0.0))),
             "a {:?} sprite",
             sprite.life_stage()
@@ -1067,7 +1067,7 @@ fn a_young_sprite_s_arousal_never_shows_on_screen() {
 fn worth_for_the_drive(world: &World, id: EntityId, thing: Thing) -> f32 {
     let drive = Learned::Worth {
         thing,
-        need: Some("arousal".into()),
+        need: Some("nesting".into()),
     };
     value_of(world, id, &drive)
 }
@@ -1075,8 +1075,8 @@ fn worth_for_the_drive(world: &World, id: EntityId, thing: Thing) -> f32 {
 /// Aroused from the start, and cooling fast all the while, whatever it
 /// does; its eye on the sprite it sees, which it courts.
 const COOLING: &str = r#"
-    InitialConcentration(chem: "arousal", value: 1.0),
-    HalfLife(chem: "arousal", ticks: 10),
+    InitialConcentration(chem: "nesting", value: 1.0),
+    HalfLife(chem: "nesting", ticks: 10),
     AttentionInstinct(input: "always", category: "sprite", weight: 1.0),
     Instinct(inputs: [("always", false)], verb: Court, weight: 1.0),
     BrainParam(param: "tau_base", value: 0.05),
@@ -1085,8 +1085,8 @@ const COOLING: &str = r#"
 
 /// Aroused from the start, until it has young.
 const SPENT: &str = r#"
-    InitialConcentration(chem: "arousal", value: 1.0),
-    Emitter(locus: Locus("bred"), mode: Level, gain: -1.0, chem: "arousal"),
+    InitialConcentration(chem: "nesting", value: 1.0),
+    Emitter(locus: Locus("nested"), mode: Level, gain: -1.0, chem: "nesting"),
 "#;
 
 #[test]
@@ -1140,8 +1140,8 @@ fn state_input() -> impl Strategy<Value = &'static str> {
         "age",
         "nearby_sprites",
         "h3",
-        "arousal",
-        "arousal",
+        "nesting",
+        "nesting",
     ])
 }
 
@@ -1170,10 +1170,10 @@ fn instinct() -> impl Strategy<Value = String> {
     let attended = prop::sample::select(vec![
         "",
         r#", ("attended_sprite", false)"#,
-        r#", ("target_arousal", false)"#,
+        r#", ("target_nesting", false)"#,
         r#", ("target_other_sex", false)"#,
         r#", ("target_familiar", false)"#,
-        r#", ("target_receptivity", false)"#,
+        r#", ("target_fondness", false)"#,
     ]);
     (state_input(), any::<bool>(), attended, verb, -1.0f32..1.0, switch()).prop_map(
         |(input, negated, attended, verb, weight, switch)| {
@@ -1216,8 +1216,8 @@ fn attention() -> impl Strategy<Value = String> {
 fn random_genes() -> impl Strategy<Value = String> {
     let aroused = prop::sample::select(vec![
         "",
-        r#"InitialConcentration(chem: "arousal", value: 1.0),"#,
-        r#"Emitter(locus: Locus("always"), mode: Level, gain: 0.01, chem: "arousal"),"#,
+        r#"InitialConcentration(chem: "nesting", value: 1.0),"#,
+        r#"Emitter(locus: Locus("always"), mode: Level, gain: 0.01, chem: "nesting"),"#,
     ]);
     (
         prop::collection::vec(instinct(), 1..8),
@@ -1237,7 +1237,7 @@ fn random_genes() -> impl Strategy<Value = String> {
                    Instinct(inputs: [("always", false), ("attended_sprite", false)], verb: Mate, weight: 1.0, from: Young),
                    Instinct(inputs: [("always", false)], verb: BreedAlone, weight: 0.5, from: Young),
                    Instinct(inputs: [("always", false), ("attended_sprite", false)], verb: Court, weight: 1.0, from: Young),
-                   InitialConcentration(chem: "receptivity", value: 1.0),
+                   InitialConcentration(chem: "fondness", value: 1.0),
                    {female}
                    {aroused}
                    {longs}
@@ -1298,7 +1298,7 @@ fn drive_moved_a_child(world: &World) -> Option<String> {
         for c in &explanation.contributions {
             if let Part::Concept(inputs) = &c.part
                 && inputs.iter().any(|&(input, negated)| {
-                    !negated && (input == "arousal" || input == "target_arousal")
+                    !negated && (input == "nesting" || input == "target_nesting")
                 })
             {
                 return Some(format!(
@@ -1323,7 +1323,7 @@ fn a_child_knows_about_mating(world: &World) -> Option<String> {
         }
         for memory in sprite.memory() {
             let about_mating = match &memory.learned {
-                Learned::Worth { need, .. } => need.as_deref() == Some("arousal"),
+                Learned::Worth { need, .. } => need.as_deref() == Some("nesting"),
                 Learned::Habit { verb, .. } => matches!(verb, Verb::Mate | Verb::Court),
                 _ => false,
             };

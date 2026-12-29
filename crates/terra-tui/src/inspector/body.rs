@@ -205,7 +205,7 @@ fn family_lines(sprite: &SpriteView, data: &Words) -> Vec<String> {
 fn fertility_words(fertility: Fertility) -> Option<&'static str> {
     match fertility {
         Fertility::Fertile => Some("fertile"),
-        Fertility::TooCrowded => Some("too crowded to breed"),
+        Fertility::TooCrowded => Some("too crowded to nest"),
         Fertility::WorldFull => Some("world full"),
         Fertility::Infertile => None,
     }
