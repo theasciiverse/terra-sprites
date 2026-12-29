@@ -5,41 +5,28 @@ use std::path::{Path, PathBuf};
 
 use terra_sim::DataPack;
 
-/// The game's folder in the platform's data folder: `%APPDATA%` on
-/// Windows, `~/Library/Application Support` on macOS, and elsewhere
-/// `$XDG_DATA_HOME` or `~/.local/share`. `None` if the environment names
-/// none of them.
+/// The game's folder, in the state folder (Asciiverse, PATCHES.md):
+/// `$XDG_STATE_HOME` if set, else `%LOCALAPPDATA%` on Windows and
+/// `~/.local/state` elsewhere. `None` if the environment names none of them.
 pub fn data_folder() -> Option<PathBuf> {
-    let platform = if cfg!(windows) {
-        Platform::Windows
-    } else if cfg!(target_os = "macos") {
-        Platform::Mac
-    } else {
-        Platform::Other
-    };
-    data_folder_on(platform, |name| std::env::var_os(name))
+    data_folder_on(cfg!(windows), |name| std::env::var_os(name))
 }
 
-/// The platforms whose data folders differ.
-enum Platform {
-    Windows,
-    Mac,
-    Other,
-}
-
-/// `data_folder` on `platform`, with `var` reading the environment. A variable
-/// set but empty counts as unset.
-fn data_folder_on(platform: Platform, var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
-    let var = |name| var(name).filter(|value| !value.is_empty());
-    let base = match platform {
-        Platform::Windows => var("APPDATA").map(PathBuf::from),
-        Platform::Mac => {
-            var("HOME").map(|home| PathBuf::from(home).join("Library/Application Support"))
-        }
-        Platform::Other => var("XDG_DATA_HOME")
+/// `data_folder` on Windows or not, with `var` reading the environment. A
+/// variable set but empty counts as unset.
+fn data_folder_on(windows: bool, var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+    let var = |name| {
+        var(name)
+            .filter(|value| !value.is_empty())
             .map(PathBuf::from)
-            .or_else(|| var("HOME").map(|home| PathBuf::from(home).join(".local/share"))),
     };
+    let base = var("XDG_STATE_HOME").or_else(|| {
+        if windows {
+            var("LOCALAPPDATA")
+        } else {
+            var("HOME").map(|home| home.join(".local/state"))
+        }
+    });
     base.map(|base| base.join("terra-sprites"))
 }
 
@@ -141,9 +128,9 @@ pub fn preset_folder() -> Option<PathBuf> {
 mod tests {
     use super::*;
 
-    /// `data_folder_on(platform)` with only the variables `set`.
-    fn on(platform: Platform, set: &[(&str, &str)]) -> Option<PathBuf> {
-        data_folder_on(platform, |name| {
+    /// `data_folder_on(windows)` with only the variables `set`.
+    fn on(windows: bool, set: &[(&str, &str)]) -> Option<PathBuf> {
+        data_folder_on(windows, |name| {
             set.iter()
                 .find(|&&(n, _)| n == name)
                 .map(|&(_, value)| OsString::from(value))
@@ -151,38 +138,30 @@ mod tests {
     }
 
     #[test]
-    fn each_platform_has_its_own_data_folder() {
-        // Design §6.7.
-        let appdata = [
-            ("APPDATA", "C:/Users/Player/AppData/Roaming"),
-            ("HOME", "/h"),
-        ];
+    fn the_game_s_folder_is_in_the_state_folder() {
+        let local = ("LOCALAPPDATA", "C:/Users/Player/AppData/Local");
+        let home = ("HOME", "/home/player");
+        let there = |folder: &str| Some(PathBuf::from(folder));
         assert_eq!(
-            on(Platform::Windows, &appdata),
-            Some(PathBuf::from(
-                "C:/Users/Player/AppData/Roaming/terra-sprites"
-            ))
+            on(true, &[local, home]),
+            there("C:/Users/Player/AppData/Local/terra-sprites")
         );
-        assert_eq!(on(Platform::Windows, &[("HOME", "/h")]), None);
+        assert_eq!(on(true, &[home]), None);
         assert_eq!(
-            on(Platform::Mac, &[("HOME", "/Users/player")]),
-            Some(PathBuf::from(
-                "/Users/player/Library/Application Support/terra-sprites"
-            ))
+            on(false, &[home]),
+            there("/home/player/.local/state/terra-sprites")
         );
-        let xdg = [("XDG_DATA_HOME", "/data"), ("HOME", "/home/player")];
+        for windows in [true, false] {
+            assert_eq!(
+                on(windows, &[("XDG_STATE_HOME", "/state"), local, home]),
+                there("/state/terra-sprites")
+            );
+        }
         assert_eq!(
-            on(Platform::Other, &xdg),
-            Some(PathBuf::from("/data/terra-sprites"))
-        );
-        assert_eq!(
-            on(
-                Platform::Other,
-                &[("XDG_DATA_HOME", ""), ("HOME", "/home/player")]
-            ),
-            Some(PathBuf::from("/home/player/.local/share/terra-sprites")),
+            on(false, &[("XDG_STATE_HOME", ""), home]),
+            there("/home/player/.local/state/terra-sprites"),
             "set but empty counts as unset"
         );
-        assert_eq!(on(Platform::Other, &[]), None);
+        assert_eq!(on(false, &[]), None);
     }
 }

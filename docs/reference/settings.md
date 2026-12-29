@@ -21,9 +21,9 @@ The game writes `settings.ron` in its folder each time you change a row or press
 
 | System | The game's folder |
 |---|---|
-| Windows | `%APPDATA%\terra-sprites` |
-| macOS | `~/Library/Application Support/terra-sprites` |
-| Linux and others | `$XDG_DATA_HOME/terra-sprites`, or `~/.local/share/terra-sprites` |
+| Windows | `%LOCALAPPDATA%\terra-sprites` |
+| macOS | `~/.local/state/terra-sprites` |
+| Linux and others | `$XDG_STATE_HOME/terra-sprites`, or `~/.local/state/terra-sprites` |
 
 It holds only the rows you've changed. A row it leaves out takes the game's own default, so a later version's new default still reaches a row you never touched. Having picked ASCII glyphs, a theme file of your own for the colours and motion off, it reads:
 

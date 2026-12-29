@@ -26,9 +26,9 @@ Saves are files in the `saves` folder of the game's folder. The help screen (`?`
 
 | System | The game's folder |
 |---|---|
-| Windows | `%APPDATA%\terra-sprites`; in PowerShell, which Windows Terminal opens by default, that's `$env:APPDATA\terra-sprites` |
-| macOS | `~/Library/Application Support/terra-sprites` |
-| Linux and others | `$XDG_DATA_HOME/terra-sprites`, or `~/.local/share/terra-sprites` |
+| Windows | `%LOCALAPPDATA%\terra-sprites`; in PowerShell, which Windows Terminal opens by default, that's `$env:LOCALAPPDATA\terra-sprites` |
+| macOS | `~/.local/state/terra-sprites` |
+| Linux and others | `$XDG_STATE_HOME/terra-sprites`, or `~/.local/state/terra-sprites` |
 
 Each save is one file ending in `.tspr`: `quicksave.tspr`, `autosave-1.tspr` to `autosave-3.tspr`, and each named save as its name, such as `seed 7 tick 48210.tspr`. A fast-forward's save, such as `seed-7-200h.tspr`, has its two tables beside it, `seed-7-200h-population.csv` and `seed-7-200h-genes.csv` ([manual](../manual.md#fast-forward)); the load list shows only the saves.
 
@@ -100,12 +100,12 @@ Start the game with `--replay` and the replay's file. From the source, that's `c
 
 | System | Playing back the session log |
 |---|---|
-| Windows (PowerShell) | `cargo run --release -- --replay "$env:APPDATA\terra-sprites\last_session.replay"` |
-| Windows (Command Prompt) | `cargo run --release -- --replay "%APPDATA%\terra-sprites\last_session.replay"` |
-| macOS | `cargo run --release -- --replay ~/Library/Application\ Support/terra-sprites/last_session.replay` |
-| Linux | `cargo run --release -- --replay ~/.local/share/terra-sprites/last_session.replay` |
+| Windows (PowerShell) | `cargo run --release -- --replay "$env:LOCALAPPDATA\terra-sprites\last_session.replay"` |
+| Windows (Command Prompt) | `cargo run --release -- --replay "%LOCALAPPDATA%\terra-sprites\last_session.replay"` |
+| macOS | `cargo run --release -- --replay ~/.local/state/terra-sprites/last_session.replay` |
+| Linux | `cargo run --release -- --replay ~/.local/state/terra-sprites/last_session.replay` |
 
-On Windows, use the line for the shell you're in: PowerShell, which Windows Terminal opens by default, only understands `$env:APPDATA`, and `%APPDATA%` works only in the Command Prompt.
+On Windows, use the line for the shell you're in: PowerShell, which Windows Terminal opens by default, only understands `$env:LOCALAPPDATA`, and `%LOCALAPPDATA%` works only in the Command Prompt.
 
 A replay brings its own world, so `--seed`, `--preset` and `--data` can't go with it; `--ascii` and `--theme` can.
 
