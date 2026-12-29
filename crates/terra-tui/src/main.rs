@@ -26,6 +26,7 @@ use terra_tui::debug_overlay::FrameTimes;
 use terra_tui::fast_forward::{self, FastForward};
 use terra_tui::files;
 use terra_tui::input::{self, Keys};
+use terra_tui::log;
 use terra_tui::saves;
 use terra_tui::session::{self, Session};
 use terra_tui::settings::{self, SavedSettings, Settings};
@@ -308,7 +309,9 @@ fn run_title(
         })?;
         let deadline = last_frame + FRAME;
         while event::poll(deadline.saturating_duration_since(Instant::now()))? {
-            let action = match event::read()? {
+            let read = event::read()?;
+            log::debug("input", || format!("{read:?}"));
+            let action = match read {
                 // The New world box types its seed (M2 design §8.3).
                 Event::Key(key) if title.typing() => keys.typed_action(key),
                 Event::Key(key) => keys.action_for(key),
@@ -548,6 +551,11 @@ fn run_world(
         loaded,
     } = opening;
     let session_log = setup.session_log;
+    log::info("world", || {
+        let world = session.world();
+        let from = replay.as_deref().or(loaded.as_deref()).unwrap_or("new");
+        format!("open {from} seed {} tick {}", world.seed(), world.tick())
+    });
     let areas = ui::areas(terminal.size()?);
     let world = session.world();
     let mut app = App::new(
@@ -634,8 +642,13 @@ fn run(
         }
     };
     let mut last_frame = Instant::now();
+    let mut snapshot = Instant::now();
 
     loop {
+        if log::enabled(true) && snapshot.elapsed() >= Duration::from_secs(1) {
+            snapshot = Instant::now();
+            log::debug("state", || app.log_line(session.world()));
+        }
         // The terminal may have been resized since the last frame.
         app.fit(ui::areas(terminal.size()?));
         let draw_start = Instant::now();
@@ -651,7 +664,9 @@ fn run(
         // Handle input until the next frame is due.
         let deadline = last_frame + FRAME;
         while event::poll(deadline.saturating_duration_since(Instant::now()))? {
-            let action = match event::read()? {
+            let read = event::read()?;
+            log::debug("input", || format!("{read:?}"));
+            let action = match read {
                 // While naming, keys type letters (design v28 §6.5).
                 Event::Key(key) if app.typing() => keys.typed_action(key),
                 Event::Key(key) => keys.action_for(key),
@@ -663,6 +678,10 @@ fn run(
                 // Leaving saves, so a closed session is never lost (design
                 // §6.7, M2 design §8.4). The session log is written next.
                 let unsaved = app.autosave(session.world());
+                log::info("world", || {
+                    let tick = session.world().tick();
+                    format!("left at tick {tick}: {flow:?}, not saved: {unsaved:?}")
+                });
                 return Ok((flow, unsaved));
             }
             // A save the player loaded replaces the world from here on, and

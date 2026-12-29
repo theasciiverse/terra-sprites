@@ -16,6 +16,7 @@ mod help;
 pub mod input;
 mod inspector;
 mod listed;
+pub mod log;
 mod motion;
 pub mod policy;
 pub mod saves;

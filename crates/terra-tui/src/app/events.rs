@@ -30,6 +30,21 @@ fn whence(world: &World, preposition: &str) -> String {
 }
 
 impl App {
+    /// The session log's line on the state of the game, once a second.
+    pub fn log_line(&self, world: &World) -> String {
+        format!(
+            "tick {} sprites {} speed {:?} paused {} screen {:?} mode {:?} tab {:?} selected {:?}",
+            world.tick(),
+            world.sprites().count(),
+            self.clock.speed(),
+            self.clock.is_paused(),
+            self.screen,
+            self.mode,
+            self.tab,
+            self.selection,
+        )
+    }
+
     /// Takes in what happened during a tick, for the event log (design §6.1),
     /// and the death of the selected sprite. Object events and most action
     /// events are left out of the log: they happen dozens of times a minute
@@ -158,6 +173,7 @@ impl App {
             let Some(line) = inspector::event_line(event, &words) else {
                 continue;
             };
+            crate::log::info("event", || format!("tick {} {line}", event.tick));
             match self.event_log.front_mut() {
                 Some((front, count)) if inspector::event_line(front, &words) == Some(line) => {
                     *front = event.clone();
